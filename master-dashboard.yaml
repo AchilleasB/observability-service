@@ -1,0 +1,31 @@
+apiVersion: grafana.integreatly.org/v1beta1
+kind: GrafanaDashboard
+metadata:
+  name: system-overview
+  namespace: cloud-09-development
+spec:
+  instanceSelector:
+    matchLabels:
+      dashboards: "grafana"
+  json: |
+    {
+      "title": "Cloud-09 System Overview",
+      "panels": [
+        {
+          "title": "Baby Kliniek Services Overview",
+          "type": "row",
+          "panels": [
+             {
+               "title": "Media Service RPS",
+               "type": "graph",
+               "targets": [{ "expr": "sum(rate(http_requests_total{service='media-service'}[2m]))" }]
+             },
+             {
+               "title": "Identity Service RPS",
+               "type": "graph",
+               "targets": [{ "expr": "sum(rate(http_requests_total{service='identity-access-service'}[2m]))" }]
+             }
+          ]
+        }
+      ]
+    }
